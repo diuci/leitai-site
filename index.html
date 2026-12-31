@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#f4ede0" id="metaTheme" />
+  <title>知识擂台 · 故事馆题库 | 丢词夺理</title>
+  <meta name="description" content="知识擂台：从故事馆的中国历史与传统文化里抽题，1,070 道题。每日五题固定一组，十题挑战限时连对加分；不用注册，答后读解析、点回原故事。" />
+  <link rel="canonical" href="https://leitai.diuci.com/" />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="丢词夺理" />
+  <meta property="og:title" content="知识擂台 · 故事馆题库 | 丢词夺理" />
+  <meta property="og:description" content="1,070 道故事馆中国历史与传统文化题：每日五题或十题挑战，答后看解析与原故事。" />
+  <meta property="og:url" content="https://leitai.diuci.com/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="知识擂台 · 故事馆题库 | 丢词夺理" />
+  <meta name="twitter:description" content="1,070 道故事馆中国历史与传统文化题：每日五题或十题挑战，答后看解析与原故事。" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"丢词夺理知识擂台","url":"https://leitai.diuci.com/"}</script>
+  <script>;(function () {
+    var t = document.documentElement
+    var m = document.querySelector('meta[name="theme-color"]')
+    function rc(n) { var h = document.cookie.split(/;\s*/).find(function(c){return c.indexOf(n+'=')===0}); return h ? h.slice(n.length+1) : null }
+    function wc(v) { document.cookie = 'dc-theme=' + v + ';domain=.diuci.com;path=/;max-age=31536000;SameSite=Lax;secure' }
+    var mode = rc('dc-theme')
+    if (mode !== 'dark' && mode !== 'light') {
+      try { mode = localStorage.getItem('dc-theme') } catch (e) {}
+      if (mode === 'dark' || mode === 'light') { try { wc(mode) } catch (e) {} }
+      else mode = null
+    }
+    if (mode !== 'dark' && mode !== 'light')
+      mode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+    t.setAttribute('data-theme', mode)
+    t.classList.toggle('dark', mode === 'dark')
+    t.classList.toggle('light', mode === 'light')
+    var sync = function () { if (m) m.setAttribute('content', t.getAttribute('data-theme') === 'dark' ? '#17140f' : '#f4ede0') }
+    sync()
+    if (m && window.MutationObserver) new MutationObserver(sync).observe(t, { attributes: true, attributeFilter: ['data-theme'] })
+  })();</script>
+</head>
+<body>
+  <div id="app"></div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

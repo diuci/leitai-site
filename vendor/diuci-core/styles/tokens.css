@@ -1,0 +1,281 @@
+/* ---------------------------------------------------------------------------
+   丢词夺理全站共用的设计令牌 · v2.0「中文游乐园」（唯一事实源）
+   主站、学语文、积累馆、画甲骨、连词成句、猜字谜、汉兜、游戏乐园。
+
+   各站消费 diuci-core 的同一版本；vendor 副本由 sync 工具生成并用 SHA-256 锁定。
+
+   v2.0 的三条变化（详见《全站UI设计规范-2026-12-24.md》）：
+   1) 亲和力：正文换成系统圆体栈、标题用圆体、字号更大、圆角更大、按钮 48px、
+      每个方向一枚方向色（读诗朱砂 / 好句金 / 汉字青瓷 / 游戏靛），外加少量只用于
+      贴纸与徽章的「游乐园点色」（--sun / --mint / --sky / --peach / --grape / --berry）。
+   2) 统一：色值、字号、圆角、间距、控件高度只在 tokens.css 里出现一次；
+      任何站点样式只能 var() 引用，不许抄字面量。
+   3) 底线：宣纸底、朱砂印、墨色字不动；所有正文文字色在纸色上 ≥ 4.5:1；
+      装饰点色不用于正文；动效一律尊重 prefers-reduced-motion。
+
+   规矩：
+   1) 本站 CSS 只许引用这些名字，不许再定义一遍同名令牌；
+   2) 本站要自己的名字就用 var() 指过来（如 --c-primary:var(--cinnabar)），
+      不许把这些色值抄成字面量——抄一份就等于埋下「改一处漏一处」；
+   3) 本站特有的令牌（VitePress 映射、游戏语义色）留在本站文件里，
+      但值必须是 var() 或本站独有的新值，不得与这里的值撞车。
+   --------------------------------------------------------------------------- */
+
+/* 宣纸：白天的颜色 */
+:root{
+  /* ── 纸与墨 ── */
+  --paper:#f4ede0;
+  --paper-2:#eae0cd;
+  --ink:#241f1a;
+  --ink-soft:#5b5147;
+  --ink-faint:#6b6054;
+  /* ── 五正色 ── */
+  --cinnabar:#b23a25;
+  --cinnabar-deep:#8d2c1d;
+  --celadon:#3f6e5e;
+  --indigo:#3c5a78;
+  --gold:#8c5e16;
+  --dc-focus:#b23a25;
+  --line:#d8cbb4;
+  /* ── 方向色：读诗 / 好句 / 汉字 / 游戏（图标、磁贴、徽章、当前项统一用） ── */
+  --dc-g-xue:#b23a25;
+  --dc-g-xue-wash:rgba(178,58,37,.10);
+  --dc-g-zan:#8c5e16;
+  --dc-g-zan-wash:rgba(140,94,22,.13);
+  --dc-g-dong:#3f6e5e;
+  --dc-g-dong-wash:rgba(63,110,94,.12);
+  --dc-g-wan:#3c5a78;
+  --dc-g-wan-wash:rgba(60,90,120,.12);
+  /* ── 每日主题强调色（v2.3）：主站「今天玩什么」七日轮换；亮暗各一套，在纸色/卡片底上均 ≥4.5:1 ── */
+  --dc-day-1:#2c6657;
+  --dc-day-2:#42662f;
+  --dc-day-3:#a33522;
+  --dc-day-4:#7a5414;
+  --dc-day-5:#355475;
+  --dc-day-6:#8f4f1e;
+  --dc-day-7:#525866;
+  /* ── 游乐园点色：只用于贴纸、徽章、插画和装饰条，不用于正文文字 ── */
+  --sun:#f0a81c;
+  --mint:#57b394;
+  --sky:#5a9fd4;
+  --peach:#ef8a63;
+  --grape:#9377c9;
+  --berry:#d9648a;
+  /* ── 阴影与描边（--dc-shadow-rgb 供 color-mix/rgb(... / a) 拼阴影，暗色翻成纯黑） ── */
+  --dc-shadow-rgb:36 31 26;
+  --shadow:0 2px 0 rgba(36,31,26,.05), 0 12px 28px -16px rgba(36,31,26,.24);
+  --dc-shadow-pop:0 4px 0 var(--line), 0 18px 32px -20px rgba(36,31,26,.32);
+  --dc-ring:0 0 0 3px var(--wash-2);
+  /* ── 圆角：比 1.x 更圆一点，像被小手摸圆的石子 ── */
+  --radius:14px;
+  --radius-sm:10px;
+  --radius-lg:20px;
+  --dc-container:1160px;
+  --dc-gutter:20px;
+  --dc-section-y:22px;
+  --dc-card-pad:16px;
+  --dc-card-radius:18px;
+  --dc-content-gap:16px;
+  /* ── 控件：按钮 48px 起，儿童手指也点得准；主按钮另加 4px 视觉高度 ── */
+  --dc-control-h:48px;
+  --dc-control-h-lg:52px;
+  --dc-control-radius:999px;
+  --dc-fs-control:16px;
+  --dc-tap-h:48px;
+  /* ── 字体：标题圆体，正文系统圆体优先（0 KB，不引外链）；诗文原文仍用宋/楷 ── */
+  --dc-font-body:var(--sans);
+  --dc-font-heading:var(--round);
+  --dc-fs-body:16px;
+  --dc-lh-body:1.65;
+  --dc-fs-small:14px;
+  --dc-fs-h1:clamp(26px,3.2vw,38px);
+  --dc-fs-h2:clamp(22px,2.4vw,30px);
+  --dc-fs-h3:19px;
+  --dc-fs-display:clamp(32px,4vw,50px);
+  --dc-title-size:var(--dc-fs-h1);
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun","STSong",serif;
+  --round:"ZCOOL KuaiLe","PingFang SC","HarmonyOS Sans SC","MiSans","Microsoft YaHei UI","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --sans:"PingFang SC","HarmonyOS Sans SC","MiSans","Microsoft YaHei UI","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC",sans-serif;
+  --brush:"ZCOOL XiaoWei","Noto Serif SC","Kaiti SC","STKaiti","KaiTi",serif;
+  /* 派生量：暗色主题只需覆写这些 */
+  --card-hi:#fdf8ec;
+  --card-lo:#f3e9d5;
+  --card-grad:linear-gradient(168deg,var(--card-hi),var(--card-lo));
+  --card-grad-2:linear-gradient(168deg,var(--surface-hi),#f2e8d4);
+  --surface:rgba(255,253,247,.62);
+  --surface-2:rgba(255,253,247,.55);
+  --surface-3:rgba(244,237,224,.66);
+  --surface-hi:#fdf9ef;
+  --nav-bg:rgba(244,237,224,.86);
+  --wash-1:rgba(192,138,46,.10);
+  --wash-2:rgba(200,68,46,.07);
+  --wash-3:rgba(60,90,120,.06);
+  --tag-bg:rgba(36,31,26,.07);
+  --grain-op:.5;
+  --on-accent:#fdf8ee;
+  --dc-dur-fast:140ms;
+  --dc-dur:240ms;
+  color-scheme:light;
+}
+
+/* 夜墨：宣纸翻到背面。双选择器是防首帧漏配：data-theme 由脚本写，
+   html.dark 给 UnoCSS / VitePress 的 dark: 变体用 */
+:root[data-theme="dark"],
+html.dark{
+  --paper:#17140f;
+  --paper-2:#241f18;
+  --ink:#f0e7d6;
+  --ink-soft:#c3b8a5;
+  --ink-faint:#948a79;
+  --cinnabar:#e2694c;
+  --cinnabar-deep:#f07f61;
+  --celadon:#7fae9c;
+  --indigo:#7d9dc0;
+  --gold:#d3a44a;
+  --line:#3b342a;
+  --dc-g-xue:#e2694c;
+  --dc-g-xue-wash:rgba(226,105,76,.16);
+  --dc-g-zan:#d3a44a;
+  --dc-g-zan-wash:rgba(211,164,74,.16);
+  --dc-g-dong:#7fae9c;
+  --dc-g-dong-wash:rgba(127,174,156,.16);
+  --dc-g-wan:#7d9dc0;
+  --dc-g-wan-wash:rgba(125,157,192,.16);
+  --dc-day-1:#72bca8;
+  --dc-day-2:#9cc47f;
+  --dc-day-3:#f08a6e;
+  --dc-day-4:#e0b567;
+  --dc-day-5:#93b6dc;
+  --dc-day-6:#e9a271;
+  --dc-day-7:#b0b4c0;
+  --sun:#f4b942;
+  --mint:#7cc7ae;
+  --sky:#7fb6e0;
+  --peach:#f29a78;
+  --grape:#b39ae0;
+  --berry:#e58aa6;
+  --dc-shadow-rgb:0 0 0;
+  --shadow:0 2px 0 rgba(0,0,0,.2), 0 14px 36px -14px rgba(0,0,0,.6);
+  --dc-shadow-pop:0 4px 0 var(--line), 0 18px 36px -18px rgba(0,0,0,.7);
+  --card-hi:#2b2519;
+  --card-lo:#1d1811;
+  --card-grad:linear-gradient(168deg,var(--card-hi),var(--card-lo));
+  --card-grad-2:linear-gradient(168deg,var(--surface-hi),#1b1610);
+  --surface:rgba(52,45,35,.5);
+  --surface-2:rgba(48,42,33,.55);
+  --surface-3:rgba(38,33,26,.6);
+  --surface-hi:#28221a;
+  --nav-bg:rgba(23,20,15,.88);
+  --wash-1:rgba(211,164,74,.09);
+  --wash-2:rgba(226,105,76,.08);
+  --wash-3:rgba(125,157,192,.07);
+  --tag-bg:rgba(240,231,214,.09);
+  --grain-op:.24;
+  --on-accent:#1a1610;
+  --dc-focus:#f0a48f;
+  color-scheme:dark;
+}
+
+/* 顶栏圆钮的统一尺寸（v2.1）：桌面与窄屏都是 44px 实框，触控热区 ≥ 44px；三颗圆钮（菜单/大字/主题）一致。 */
+:root{
+  --btn-round:44px;
+  --btn-round-sm:44px;
+}
+@media (max-width:1080px){
+  :root{--dc-gutter:20px}
+}
+@media (max-width:768px){
+  :root{
+    --btn-round:var(--btn-round-sm);
+    --dc-gutter:14px;
+    --dc-section-y:16px;
+    --dc-card-pad:12px;
+    --dc-content-gap:12px;
+    --dc-fs-body:16px;
+    --dc-lh-body:1.65;
+    --dc-fs-h1:26px;
+    --dc-fs-h2:21px;
+    --dc-fs-h3:17px;
+    --dc-fs-display:30px;
+  }
+}
+
+/* 首帧防闪：脚本还没接管（data-theme 未写）时，系统暗色先铺暗色变量。
+   data-theme 一旦写入，本分支因特异性更低而失效。 */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme]){
+    --paper:#17140f;
+    --paper-2:#241f18;
+    --ink:#f0e7d6;
+    --ink-soft:#c3b8a5;
+    --ink-faint:#948a79;
+    --cinnabar:#e2694c;
+    --cinnabar-deep:#f07f61;
+    --celadon:#7fae9c;
+    --indigo:#7d9dc0;
+    --gold:#d3a44a;
+    --line:#3b342a;
+    --dc-g-xue:#e2694c;
+    --dc-g-xue-wash:rgba(226,105,76,.16);
+    --dc-g-zan:#d3a44a;
+    --dc-g-zan-wash:rgba(211,164,74,.16);
+    --dc-g-dong:#7fae9c;
+    --dc-g-dong-wash:rgba(127,174,156,.16);
+    --dc-g-wan:#7d9dc0;
+    --dc-g-wan-wash:rgba(125,157,192,.16);
+    --dc-day-1:#72bca8;
+    --dc-day-2:#9cc47f;
+    --dc-day-3:#f08a6e;
+    --dc-day-4:#e0b567;
+    --dc-day-5:#93b6dc;
+    --dc-day-6:#e9a271;
+    --dc-day-7:#b0b4c0;
+    --sun:#f4b942;
+    --mint:#7cc7ae;
+    --sky:#7fb6e0;
+    --peach:#f29a78;
+    --grape:#b39ae0;
+    --berry:#e58aa6;
+    --dc-shadow-rgb:0 0 0;
+    --shadow:0 2px 0 rgba(0,0,0,.2), 0 14px 36px -14px rgba(0,0,0,.6);
+    --dc-shadow-pop:0 4px 0 var(--line), 0 18px 36px -18px rgba(0,0,0,.7);
+    --card-hi:#2b2519;
+    --card-lo:#1d1811;
+    --card-grad:linear-gradient(168deg,var(--card-hi),var(--card-lo));
+    --card-grad-2:linear-gradient(168deg,var(--surface-hi),#1b1610);
+    --surface:rgba(52,45,35,.5);
+    --surface-2:rgba(48,42,33,.55);
+    --surface-3:rgba(38,33,26,.6);
+    --surface-hi:#28221a;
+    --nav-bg:rgba(23,20,15,.88);
+    --wash-1:rgba(211,164,74,.09);
+    --wash-2:rgba(226,105,76,.08);
+    --wash-3:rgba(125,157,192,.07);
+    --tag-bg:rgba(240,231,214,.09);
+    --grain-op:.24;
+    --on-accent:#1a1610;
+    --dc-focus:#f0a48f;
+    color-scheme:dark;
+  }
+}
+/* ── 大字模式（v2.1，B4 儿童可用性）：顶栏「大字」按钮切换 html[data-text-size="large"]。
+   只放大阅读字号与标题，不改布局宽度；配合 48px 按钮与 1.9 行高，小朋友/长辈都更好读。 */
+:root[data-text-size="large"]{
+  --dc-fs-body:20px;
+  --dc-lh-body:1.9;
+  --dc-fs-small:17px;
+  --dc-fs-control:17px;
+  --dc-fs-h1:clamp(36px,4.4vw,54px);
+  --dc-fs-h2:clamp(29px,3.3vw,41px);
+  --dc-fs-h3:25px;
+  --dc-fs-display:clamp(42px,5.6vw,70px);
+}
+@media (max-width:768px){
+  :root[data-text-size="large"]{
+    --dc-fs-body:19px;
+    --dc-fs-h1:36px;
+    --dc-fs-h2:29px;
+    --dc-fs-h3:23px;
+    --dc-fs-display:42px;
+  }
+}

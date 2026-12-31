@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "counts": {
+    "quiz": 1070
+  },
+  "quizZones": {
+    "mainline": 721,
+    "traditional": 349
+  }
+}
